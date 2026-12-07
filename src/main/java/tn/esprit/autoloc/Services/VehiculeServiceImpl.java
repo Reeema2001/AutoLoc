@@ -5,12 +5,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.Entities.Agence;
 import tn.esprit.autoloc.Entities.Equipement;
+import tn.esprit.autoloc.Entities.StatutVehicule;
 import tn.esprit.autoloc.Exceptions.ResourceNotFoundException;
 import tn.esprit.autoloc.Entities.Vehicule;
 import tn.esprit.autoloc.Repositories.IAgenceRepo;
 import tn.esprit.autoloc.Repositories.IEquipementRepo;
 import tn.esprit.autoloc.Repositories.IVehiculeRepo;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -92,5 +94,35 @@ public class VehiculeServiceImpl implements IVehicule {
                 .orElseThrow(() -> new ResourceNotFoundException("Equipement", idEquipement));
         vehicule.getEquipements().remove(equipement);
         return vehiculeRepo.save(vehicule);
+    }
+
+    // Atelier Keywords - scénario 1 : véhicules d'une marque précise
+    @Override
+    public List<Vehicule> recupererVehiculesParMarque(String marque) {
+        return vehiculeRepo.findByMarque(marque);
+    }
+
+    // Atelier Keywords - scénario 5 : véhicules dont la marque contient une chaîne saisie
+    @Override
+    public List<Vehicule> recupererVehiculesParMarqueContenant(String marque) {
+        return vehiculeRepo.findByMarqueContaining(marque);
+    }
+
+    // Atelier Keywords - scénario 8 : véhicules dont le tarif est supérieur à une valeur (ex. 100 DT)
+    @Override
+    public List<Vehicule> recupererVehiculesTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepo.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    // Atelier Keywords - scénario 11 : véhicules d'une marque ET ayant le statut DISPONIBLE
+    @Override
+    public List<Vehicule> recupererVehiculesDisponiblesParMarque(String marque) {
+        return vehiculeRepo.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    // Atelier Keywords - scénario 17 : véhicules disponibles classés par tarif croissant
+    @Override
+    public List<Vehicule> recupererVehiculesDisponiblesTriesParTarif() {
+        return vehiculeRepo.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
     }
 }

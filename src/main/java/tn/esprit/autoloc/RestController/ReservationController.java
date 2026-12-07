@@ -3,11 +3,13 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.DTO.ReservationResponseDto;
 import tn.esprit.autoloc.Entities.Reservation;
 import tn.esprit.autoloc.Services.IReservation;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -47,6 +49,14 @@ public class ReservationController {
     public Reservation updateReservation(@PathVariable Long id, @RequestBody Reservation reservation){
         reservation.setIdReservation(id);
         return iReservation.modifierReservation(reservation);
+    }
+
+    // Atelier Keywords - scénario 14 (date au format AAAA-MM-JJ, ex. 2026-12-01)
+    @Operation(description="Scénario 14 : récupérer les réservations dont la date de début est postérieure à une date")
+    @GetMapping("/GetReservationsApres/{date}")
+    public List<ReservationResponseDto> getReservationsApres(
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date){
+        return iReservation.recupererReservationsApres(date);
     }
 
 }

@@ -88,3 +88,10 @@ L'objectif est de numériser l'ensemble du processus au travers d'une applicatio
   - [x] Scénario 2 : `ReservationResponseDto` (réservation + nom/prénom du client + marque/modèle/immatriculation du véhicule), `ReservationMapper` avec `@Mapping` sur les relations ; `GET /api/Reservation/GetAll` renvoie des DTO, nouvelle route `GET /api/Reservation/GetReservationsClient/{idClient}` (requête JPQL `@Query`)
   - [x] Entité `Client` sans validators (ils sont dans `ClientRequestDto`) ; email, téléphone et numéro de permis facultatifs ; date d'inscription fixée par le service
   - [x] Nouvelle base de données `autoloc_dto_db` (créée par Hibernate au démarrage)
+- Atelier Keywords (Chapitre 11 : méthodes dérivées Spring Data JPA, sans JPQL ni SQL natif) — première méthode de chaque partie
+  - [x] Scénario 1 : véhicules d'une marque (`findByMarque`, `GET /api/Vehicule/GetVehiculesByMarque/{marque}`)
+  - [x] Scénario 5 : véhicules dont la marque contient une chaîne (`findByMarqueContaining`, `GET /api/Vehicule/GetVehiculesMarqueContient/{marque}`)
+  - [x] Scénario 8 : véhicules dont le tarif est supérieur à une valeur (`findByTarifJournalierGreaterThan`, `GET /api/Vehicule/GetVehiculesTarifSuperieur/{tarif}`)
+  - [x] Scénario 11 : véhicules d'une marque ET disponibles (`findByMarqueAndStatut`, `GET /api/Vehicule/GetVehiculesDisponiblesByMarque/{marque}`)
+  - [x] Scénario 14 : réservations dont la date de début est postérieure à une date (`findByDateDebutAfter`, `GET /api/Reservation/GetReservationsApres/{date}`)
+  - [x] Scénario 17 : véhicules disponibles triés par tarif croissant (`findByStatutOrderByTarifJournalierAsc`, `GET /api/Vehicule/GetVehiculesDisponiblesTriesParTarif`)

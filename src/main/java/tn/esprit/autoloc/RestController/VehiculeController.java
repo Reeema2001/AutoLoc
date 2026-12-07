@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.Entities.Vehicule;
 import tn.esprit.autoloc.Services.IVehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -60,6 +61,38 @@ public class VehiculeController {
     @PutMapping("/desaffecterEquipement/{idVehicule}/{idEquipement}")
     public Vehicule desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement){
         return iVehicule.desaffecterEquipement(idVehicule, idEquipement);
+    }
+
+    // ===== Atelier Keywords (méthodes dérivées Spring Data JPA) =====
+
+    @Operation(description="Scénario 1 : récupérer les véhicules d'une marque précise")
+    @GetMapping("/GetVehiculesByMarque/{marque}")
+    public List<Vehicule> getVehiculesByMarque(@PathVariable String marque){
+        return iVehicule.recupererVehiculesParMarque(marque);
+    }
+
+    @Operation(description="Scénario 5 : récupérer les véhicules dont la marque contient une chaîne saisie")
+    @GetMapping("/GetVehiculesMarqueContient/{marque}")
+    public List<Vehicule> getVehiculesMarqueContient(@PathVariable String marque){
+        return iVehicule.recupererVehiculesParMarqueContenant(marque);
+    }
+
+    @Operation(description="Scénario 8 : récupérer les véhicules dont le tarif journalier est supérieur à une valeur (ex. 100)")
+    @GetMapping("/GetVehiculesTarifSuperieur/{tarif}")
+    public List<Vehicule> getVehiculesTarifSuperieur(@PathVariable BigDecimal tarif){
+        return iVehicule.recupererVehiculesTarifSuperieurA(tarif);
+    }
+
+    @Operation(description="Scénario 11 : récupérer les véhicules d'une marque donnée ET ayant le statut DISPONIBLE")
+    @GetMapping("/GetVehiculesDisponiblesByMarque/{marque}")
+    public List<Vehicule> getVehiculesDisponiblesByMarque(@PathVariable String marque){
+        return iVehicule.recupererVehiculesDisponiblesParMarque(marque);
+    }
+
+    @Operation(description="Scénario 17 : afficher les véhicules disponibles classés par tarif croissant")
+    @GetMapping("/GetVehiculesDisponiblesTriesParTarif")
+    public List<Vehicule> getVehiculesDisponiblesTriesParTarif(){
+        return iVehicule.recupererVehiculesDisponiblesTriesParTarif();
     }
 
 }

@@ -9,6 +9,7 @@ import tn.esprit.autoloc.Mappers.ReservationMapper;
 import tn.esprit.autoloc.Repositories.IClientRepo;
 import tn.esprit.autoloc.Repositories.IReservationRepo;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -64,6 +65,13 @@ public class ReservationServiceImpl implements IReservation {
         // return reservationRepo.findById(idReservation).get();
         return reservationRepo.findById(idReservation)
                 .orElseThrow(() -> new ResourceNotFoundException("Reservation", idReservation));
+    }
+
+    // Atelier Keywords - scénario 14 : réservations dont la date de début est postérieure à une date
+    // (méthode dérivée findByDateDebutAfter, résultat converti en DTO comme GetAll)
+    @Override
+    public List<ReservationResponseDto> recupererReservationsApres(LocalDate date) {
+        return reservationMapper.toDtoList(reservationRepo.findByDateDebutAfter(date));
     }
 
 }
