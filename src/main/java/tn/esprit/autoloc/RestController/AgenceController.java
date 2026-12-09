@@ -45,4 +45,11 @@ public class AgenceController {
         return iAgence.modifierAgence(agence);
     }
 
+    // Atelier JPQL - scénario 3 : chaque élément = [nom de l'agence, nombre de véhicules]
+    @Operation(description="Atelier JPQL - scénario 3 : compter le nombre de véhicules de chaque agence")
+    @GetMapping("/CountVehiculesByAgence")
+    public List<Object[]> countVehiculesByAgence(){
+        return iAgence.compterVehiculesParAgence();
+    }
+
 }

@@ -16,5 +16,7 @@ public interface IClient {
     Set<Client> findClients();
     // Activité DTO : la consultation renvoie un ClientResponseDto
     ClientResponseDto recupererClientById (Long idClient);
+    // Atelier JPQL - scénario 4
+    List<Object[]> compterReservationsParClient();
 
 }

@@ -2,6 +2,8 @@ package tn.esprit.autoloc.Repositories;
 
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import tn.esprit.autoloc.Entities.StatutVehicule;
 import tn.esprit.autoloc.Entities.Vehicule;
@@ -32,4 +34,8 @@ public interface IVehiculeRepo extends JpaRepository<Vehicule,Long> {
     // Atelier Keywords - scénario 17 : véhicules d'un statut, triés par tarif croissant
     // SELECT * FROM vehicule WHERE statut = :statut ORDER BY tarif_journalier ASC
     List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
+
+    // Atelier JPQL - scénario 1 : véhicules appartenant à une agence donnée (JPQL avec jointure)
+    @Query("SELECT v FROM Vehicule v JOIN v.agence a WHERE a.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 }

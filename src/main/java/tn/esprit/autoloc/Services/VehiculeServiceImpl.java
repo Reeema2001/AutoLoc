@@ -125,4 +125,14 @@ public class VehiculeServiceImpl implements IVehicule {
     public List<Vehicule> recupererVehiculesDisponiblesTriesParTarif() {
         return vehiculeRepo.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
     }
+
+    // Atelier JPQL - scénario 1 : véhicules appartenant à une agence donnée
+    @Override
+    public List<Vehicule> recupererVehiculesParAgence(Long idAgence) {
+        // erreur si l'agence n'existe pas (au lieu d'une liste vide trompeuse)
+        if (!agenceRepo.existsById(idAgence)) {
+            throw new ResourceNotFoundException("Agence", idAgence);
+        }
+        return vehiculeRepo.getVehiculesByAgence(idAgence);
+    }
 }

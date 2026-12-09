@@ -95,3 +95,8 @@ L'objectif est de numériser l'ensemble du processus au travers d'une applicatio
   - [x] Scénario 11 : véhicules d'une marque ET disponibles (`findByMarqueAndStatut`, `GET /api/Vehicule/GetVehiculesDisponiblesByMarque/{marque}`)
   - [x] Scénario 14 : réservations dont la date de début est postérieure à une date (`findByDateDebutAfter`, `GET /api/Reservation/GetReservationsApres/{date}`)
   - [x] Scénario 17 : véhicules disponibles triés par tarif croissant (`findByStatutOrderByTarifJournalierAsc`, `GET /api/Vehicule/GetVehiculesDisponiblesTriesParTarif`)
+- Atelier JPQL (Chapitre 12 : requêtes `@Query` en JPQL)
+  - [x] Scénario 1 : véhicules d'une agence (`getVehiculesByAgence`, `JOIN v.agence`, `GET /api/Vehicule/GetVehiculesByAgence/{idAgence}`)
+  - [x] Scénario 2 : réservations d'un client (`getReservationsByClient`, ancienne `findReservationsByClient` renommée, `GET /api/Reservation/GetReservationsClient/{idClient}`)
+  - [x] Scénario 3 : nombre de véhicules de chaque agence (`countVehiculesByAgence`, `COUNT` + `GROUP BY`, résultat `List<Object[]>`, `GET /api/Agence/CountVehiculesByAgence`)
+  - [x] Scénario 4 : nombre de réservations de chaque client (`countReservationsByClient`, `COUNT` + `GROUP BY`, résultat `List<Object[]>`, `GET /api/Client/CountReservationsByClient`)

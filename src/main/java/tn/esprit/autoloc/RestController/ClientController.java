@@ -48,4 +48,11 @@ public class ClientController {
         return iClient.modifierClient(client);
     }
 
+    // Atelier JPQL - scénario 4 : chaque élément = [nom, prénom, nombre de réservations]
+    @Operation(description="Atelier JPQL - scénario 4 : compter le nombre de réservations effectuées par chaque client")
+    @GetMapping("/CountReservationsByClient")
+    public List<Object[]> countReservationsByClient(){
+        return iClient.compterReservationsParClient();
+    }
+
 }

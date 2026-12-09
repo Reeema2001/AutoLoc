@@ -24,4 +24,7 @@ public interface IVehicule {
     List<Vehicule> recupererVehiculesDisponiblesParMarque(String marque);
     List<Vehicule> recupererVehiculesDisponiblesTriesParTarif();
 
+    // Atelier JPQL - scénario 1
+    List<Vehicule> recupererVehiculesParAgence(Long idAgence);
+
 }

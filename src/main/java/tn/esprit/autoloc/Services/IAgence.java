@@ -12,5 +12,7 @@ public interface IAgence {
     List<Agence> recupererAgences();
     Set<Agence> findAgences();
     Agence recupererAgenceById (Long idAgence);
+    // Atelier JPQL - scénario 3
+    List<Object[]> compterVehiculesParAgence();
 
 }

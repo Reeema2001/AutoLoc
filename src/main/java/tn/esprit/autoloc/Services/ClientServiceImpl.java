@@ -61,4 +61,10 @@ public class ClientServiceImpl implements IClient {
                 .orElseThrow(() -> new ResourceNotFoundException("Client", idClient));
         return clientMapper.toDto(client);
     }
+
+    // Atelier JPQL - scénario 4 : nombre de réservations de chaque client
+    @Override
+    public List<Object[]> compterReservationsParClient() {
+        return clientRepo.countReservationsByClient();
+    }
 }

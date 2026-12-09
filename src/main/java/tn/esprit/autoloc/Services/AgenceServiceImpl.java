@@ -49,4 +49,10 @@ public class AgenceServiceImpl implements IAgence {
         return agenceRepo.findById(idAgence)
                 .orElseThrow(() -> new ResourceNotFoundException("Agence", idAgence));
     }
+
+    // Atelier JPQL - scénario 3 : nombre de véhicules de chaque agence
+    @Override
+    public List<Object[]> compterVehiculesParAgence() {
+        return agenceRepo.countVehiculesByAgence();
+    }
 }

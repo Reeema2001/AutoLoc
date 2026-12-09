@@ -95,4 +95,12 @@ public class VehiculeController {
         return iVehicule.recupererVehiculesDisponiblesTriesParTarif();
     }
 
+    // ===== Atelier JPQL (requêtes @Query) =====
+
+    @Operation(description="Atelier JPQL - scénario 1 : afficher les véhicules appartenant à une agence donnée")
+    @GetMapping("/GetVehiculesByAgence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence){
+        return iVehicule.recupererVehiculesParAgence(idAgence);
+    }
+
 }

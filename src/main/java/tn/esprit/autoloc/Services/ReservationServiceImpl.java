@@ -44,14 +44,14 @@ public class ReservationServiceImpl implements IReservation {
         return reservationMapper.toDtoList(reservationRepo.findAll());
     }
 
-    // Activité DTO - scénario 2 : réservations d'un client (requête JPQL)
+    // Activité DTO - scénario 2 / Atelier JPQL - scénario 2 : réservations d'un client (requête JPQL)
     @Override
     public List<ReservationResponseDto> recupererReservationsParClient(Long idClient) {
         // erreur si le client n'existe pas (au lieu d'une liste vide trompeuse)
         if (!clientRepo.existsById(idClient)) {
             throw new ResourceNotFoundException("Client", idClient);
         }
-        return reservationMapper.toDtoList(reservationRepo.findReservationsByClient(idClient));
+        return reservationMapper.toDtoList(reservationRepo.getReservationsByClient(idClient));
     }
 
     @Override
